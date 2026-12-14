@@ -172,87 +172,104 @@ atualizarTabela(this.value);
 /* NORMALIZAR PRODUTOS */
 /* ============================= */
 
+
 function normalizarProduto(nome) {
 
-nome = nome.toLowerCase();
+    nome = nome.toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
 
+    const tem = palavra => nome.includes(palavra);
 
-/* CONJUNTOS */
-
-if (nome.includes("conjunto") || nome.includes("kit")) {
-
-    if (nome.includes("camiseta")) {
-        return "Conjunto Camiseta";
-    }
-
-    if (nome.includes("camisa")) {
-        return "Conjunto Camisa";
-    }
-
-    if (nome.includes("blusa")) {
-        return "Conjunto Blusa";
-    }
-
-    /* COLETE COM SHORTS */
+    /* ============================= */
+    /* FARDAS DE TRABALHO */
+    /* ============================= */
 
     if (
-        nome.includes("colete") &&
-        nome.includes("short")
+        tem("farda") ||
+        tem("fardamento") ||
+        tem("uniforme profissional")
     ) {
-        return "Conjunto Colete Shorts";
+        return "Conjunto Colete + Calça (Farda)";
     }
 
-    /* COLETE COM CALÇA */
+    /* ============================= */
+    /* CONJUNTOS COM COLETE */
+    /* ============================= */
 
-    if (
-        nome.includes("colete") &&
-        nome.includes("calça")
-    ) {
-        return "Conjunto Colete Calça";
+    if (tem("colete") && (tem("short") || tem("bermuda"))) {
+        return "Conjunto Colete + Shorts";
     }
 
-    /* COLETE SEM ESPECIFICAÇÃO */
+    if (tem("colete") && tem("calca")) {
+        return "Conjunto Colete + Calça";
+    }
 
-    if (nome.includes("colete")) {
+    if (tem("colete")) {
         return "Conjunto Colete";
     }
 
-    return "Conjunto";
+    /* ============================= */
+    /* CONJUNTOS COM BLUSA */
+    /* ============================= */
+
+    if (
+        (tem("blusa") || tem("regata")) &&
+        (tem("short") || tem("bermuda"))
+    ) {
+        return "Conjunto Blusa + Shorts";
+    }
+
+    if (
+        (tem("blusa") || tem("regata")) &&
+        tem("calca")
+    ) {
+        return "Conjunto Blusa + Calça";
+    }
+
+    /* ============================= */
+    /* CONJUNTOS COM CAMISA */
+    /* ============================= */
+
+    if (tem("camisa") && tem("calca")) {
+        return "Conjunto Camisa + Calça";
+    }
+
+    if (tem("camiseta")) {
+        return "Conjunto Camiseta";
+    }
+
+    if (tem("camisa")) {
+        return "Conjunto Camisa";
+    }
+
+    /* ============================= */
+    /* OUTROS CONJUNTOS */
+    /* ============================= */
+
+    if (tem("conjunto") || tem("kit")) {
+        return "Conjunto";
+    }
+
+    /* ============================= */
+    /* PRODUTOS INDIVIDUAIS */
+    /* ============================= */
+
+    if (tem("calca")) return "Calça";
+    if (tem("colete")) return "Colete";
+    if (tem("vestido")) return "Vestido";
+    if (tem("saia")) return "Saia";
+
+    if (tem("short") || tem("bermuda")) {
+        return "Short";
+    }
+
+    if (tem("blusa")) return "Blusa";
+    if (tem("camisa")) return "Camisa";
+
+    return nome.trim();
 }
 
-
-/* PRODUTOS INDIVIDUAIS */
-
-if (nome.includes("calça")) {
-    return "Calça";
-}
-
-
-if (nome.includes("colete")) {
-    return "Colete";
-}
-
-
-if (nome.includes("vestido")) {
-    return "Vestido";
-}
-
-
-if (nome.includes("saia")) {
-    return "Saia";
-}
-
-
-if (nome.includes("short")) {
-    return "Short";
-}
-
-
-/* RETORNA O NOME ORIGINAL */
-
-return nome.trim();
-
-}
 
 
 
